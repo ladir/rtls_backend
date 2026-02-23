@@ -1,0 +1,40 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.4'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.sample'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+
+	// ✅ PNG는 JDK 기본 ImageIO로 처리 가능 (imageio-png 필요 없음)
+	// 필요한 경우에만 TwelveMonkeys core를 추가 (보통은 없어도 됨)
+	implementation 'com.twelvemonkeys.imageio:imageio-core:3.12.0'
+
+	// ✅ 드라이버는 런타임/컴파일 모두에서 안정적으로 잡히게 implementation 권장
+	implementation 'com.microsoft.sqlserver:mssql-jdbc:12.8.1.jre11'
+
+	implementation 'com.influxdb:influxdb-client-java:7.2.0'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

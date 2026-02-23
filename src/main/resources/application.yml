@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+app:
+  backgroundImage: "D:/workspace/sample/backend/img/faurecia21_sm3.png"
+  obstacleMaskImage: "D:/workspace/sample/backend/img/faurecia21_mask.png"
+
+  factoryWidth: 2000
+  factoryHeight: 900
+
+  realWidthM: 300.0
+  realHeightM: 70.0
+
+  marginLeftPx: 15
+  marginTopPx: 25
+
+  dbYIsBottomLeft: true
+
+  forkliftStartX: 511
+  forkliftStartY: 522
+
+  gridCell: 20
+  maskBlockedIfDarkerThan: 10
+  maskBlurRadius: 0.6
+  obstacleDilateCells: 0
+  allowDiagonal: true
+
+  influx:
+    url: http://192.168.0.212:8086
+    token: ${INFLUX_TOKEN:nEe2OcrVfIbTseJAabK0nIqYJx_iuiNl6IirBS3lI3RfexI06hFCsFgqIywEa7LJq2IC6WBY6Fl3S0HKK0kKZg==}
+    org: faurecia
+    bucket: fabucket
+    measurement: tlvrp9
+
+appmap:
+  factoryWidth: 2000
+  factoryHeight: 900
+  invertY: true
+  tagIds: [T1, T2, T3, T4, T5, T6]
+  defaultTagId: T6
+  defaultStatus: MOVING
+  # ✅ 추가 (현재 위치 조회용)
+  rangeStart: -10d
+  aggEvery: 1s
+  autoRefreshMs: 5000
+
+spring:
+  datasource:
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    url: "jdbc:sqlserver://192.168.0.212:1433;databaseName=imig;encrypt=false;trustServerCertificate=true;"
+    username: "imig_user"
+    password: "sR87E2&1;tR)@i22"

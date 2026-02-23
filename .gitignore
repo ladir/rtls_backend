@@ -1,0 +1,12 @@
+
+# Gradle cache
+.gradle/
+
+# Build output
+build/
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
